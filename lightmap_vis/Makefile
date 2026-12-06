@@ -32,7 +32,7 @@ TARGET := lightmap_vis
 DEPS   := src/main.cpp src/cpp26.hpp src/png_io.hpp src/scene_map.hpp \
           src/verlet.hpp src/rig_ik.hpp src/renderer_gl.hpp \
           src/camera_v4l2.hpp src/scanner.hpp src/theme.hpp src/director.hpp \
-          src/themes/christmas/christmas_theme.hpp \
+          src/world_sim.hpp src/themes/christmas/christmas_theme.hpp \
           shaders/puppet_quad.vert shaders/puppet_quad.frag \
           shaders/ribbon_rope.vert shaders/ribbon_rope.frag \
           shaders/particle.vert shaders/particle.frag \

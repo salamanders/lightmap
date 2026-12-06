@@ -277,22 +277,25 @@ Target: **1920×1080 @ 60.0 FPS** (`16.6 ms` frame budget, aiming for `< 8 ms` G
 
 ---
 
-## Calm Ambient Vignette Director (`director.hpp`)
+## Calm Ambient Ecosystem & Emergent Supply-Chain Director (`director.hpp` & `world_sim.hpp`)
 
-- **No acts, no blackouts, no strobe spectacles.** The house always feels like a peaceful, enchanted miniature winter village.
+- **No acts, no blackouts, no strobe spectacles.** The house always feels like a peaceful, enchanted miniature winter village — inspired by the *Blue Ball Machine*, where independent clusters of characters pursue their own local goals while subtly interacting when tokens or paths cross so the diorama never feels like a canned repeating loop.
+- **Shared Physical Token Economy (`WorldBlackboard`):**
+  - Real holiday tokens (wrapped presents, glossy ornaments, snowballs, candy canes) travel continuously across the house's scanned architecture from station to station:
+    - **Roof / Chimney Dispenser** → slides gently along sloped `roof_eave` polylines (occasionally nudged along by a scampering **Gutter Squirrel**)
+    - **Multi-Story Elf Relay** (`links.eave_above_windows` + `stacked_window_pairs`) → dangling roof elf catches a passing gift, waits for handshake with the upper windowsill elf, who lowers it on a pulley ribbon to the lower windowsill elf
+    - **Ledge Courier Highway** (`retaining_wall` / `ground_edge` / `porch_rail`) → autonomous **Courier Gnomes** and **Nutcrackers** pick up delivered gifts/ornaments and carry them along the ledge toward the trees or gift stacks
+    - **Tree Grappling-Hook Crew** (`links.tree_launch_sites`) → receives ornaments from couriers via live handshake, fires a brass grappling hook on a Verlet rope into a random branch of the `tree`, zips the ornament up, and leaves it swaying gently in the canopy!
+- **Subtle Cross-Agent Awareness & Micro-Reactions:**
+  - Every agent publishes its `{pos, vel, state, carryingTokenId}` to `WorldBlackboard` each frame and queries neighbors within `~120–220 px`:
+    - **Gaze tracking:** Owls, Santa, Snowmen, Cardinals, Elves, and Gnomes subtly tilt/turn toward nearby passing gifts or neighbors.
+    - **Gentle social beats:** A Snowman tips its top hat when a Courier Gnome walks past; a Sleeping Red Fox briefly perks up when someone steps nearby before curling back asleep; a Red Cardinal hops excitedly with tiny sparkle motes as a present lowers past its sill; crossing couriers pause briefly to wave/nod; a Gutter Squirrel darts away playfully if it gets near the Snowy Owl.
 - **Persistent Ambient Layer (always softly running):**
   - Gentle snowfall drifting downward and visibly accumulating/melting subtly on real `window_sill`, `roof_eave`, `eave_return`, `chimney_shoulder`, `porch_rail`, and `retaining_wall` ledges.
   - Warm twinkling fairy lights draped softly along `gutter`/`roof_eave` and `window_frame` trim.
-  - Ornaments that gnomes hang on `tree` canopies **persist** gently swaying for several minutes (building up a decorated tree organically before softly twinkling away to make room for new antics!).
+  - Ornaments hung in `tree` canopies **persist** gently swaying for several minutes (building up a decorated tree organically before softly twinkling away to make room for new deliveries).
   - Slow, subtle gravity-vertical icicles shimmering along eaves and sills.
-- **Concurrent Active Vignettes (`3–5` simultaneous across spatially separated features):**
-  - Every vignette in `docs/VIGNETTE_CATALOG.md` specifies:
-    - `required_slots`: e.g. `[roof_eave, window_sill]` (with spatial constraint `eave_above_sill`) or `[tree, ground_or_bush]`.
-    - `optional_slots`: extra features that enrich the beat if present (e.g. `stacked_window_pairs` extending a roof-to-window relay down two stories, or `chimney_shoulder`/`bench_top` perches).
-    - `duration_sec`: typically `45–120 s` (gentle entrance → playful loop/story beat → calm exit/wave goodbye).
-    - `cooldown_sec`: prevents immediate repetition so every evening feels fresh across all 48 vignettes.
-  - The Director assigns **exclusive feature locks** so two vignettes never collide on the same windowsill or tree at the same time.
-  - **Graceful Degradation:** Even if pointed at a super simple facade (say, just 1 wall + 1 window + 1 tree, or even an indoor wall during testing), the Director filters to compatible vignettes and scales concurrency smoothly so the diorama ALWAYS looks intentional and charming.
+- **Graceful Degradation:** Even if pointed at a simple facade (say, just 1 wall + 1 window + 1 tree, or an indoor wall during testing), the station graph wires only the detected features and scales concurrency smoothly so the diorama ALWAYS feels alive and intentional.
 
 ---
 

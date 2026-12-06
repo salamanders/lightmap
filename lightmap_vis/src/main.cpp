@@ -231,6 +231,8 @@ int main(int argc, char** argv) {
     std::string cacheDir = defaultCacheDir();
     std::string simHousePreset;
     std::string screenshotPath;
+    std::string dumpSeqDir;
+    int dumpStride = 6;
     bool forceRescan = false;
     bool offlineScan = false;
     bool forceHeadless = false;
@@ -257,6 +259,10 @@ int main(int argc, char** argv) {
             maxFrames = std::atoi(argv[++i]);
         } else if (arg == "--screenshot" && i + 1 < argc) {
             screenshotPath = argv[++i];
+        } else if (arg == "--dump-seq" && i + 1 < argc) {
+            dumpSeqDir = argv[++i];
+        } else if (arg == "--dump-stride" && i + 1 < argc) {
+            dumpStride = std::max(1, std::atoi(argv[++i]));
         }
     }
 
@@ -381,6 +387,13 @@ int main(int argc, char** argv) {
     float simTime = 0.0f;
     int frame = 0;
 
+    std::vector<uint8_t> seqBuf;
+    int dumpedIdx = 0;
+    if (!dumpSeqDir.empty()) {
+        std::filesystem::create_directories(dumpSeqDir);
+        seqBuf.resize(static_cast<size_t>(renderW) * renderH * 4);
+    }
+
     auto tStart = std::chrono::steady_clock::now();
     while (g_keepRunning && (maxFrames == 0 || frame < maxFrames)) {
 #ifdef LIGHTMAP_USE_RAYLIB_DRM
@@ -394,6 +407,15 @@ int main(int argc, char** argv) {
         director.draw(drawList, simTime, sceneMap);
         renderer.renderFrame(drawList);
 
+        if (!dumpSeqDir.empty() && (frame % dumpStride) == 0) {
+            glPixelStorei(GL_PACK_ALIGNMENT, 1);
+            glReadPixels(0, 0, renderW, renderH, GL_RGBA, GL_UNSIGNED_BYTE, seqBuf.data());
+            char fname[64];
+            std::snprintf(fname, sizeof(fname), "frame_%04d.png", dumpedIdx++);
+            lm::savePngFile((std::filesystem::path(dumpSeqDir) / fname).string(),
+                            renderW, renderH, 4, seqBuf.data(), true);
+        }
+
         if (!usingHeadless) {
 #ifdef LIGHTMAP_USE_RAYLIB_DRM
             EndDrawing();
@@ -405,9 +427,9 @@ int main(int argc, char** argv) {
     }
     auto tEnd = std::chrono::steady_clock::now();
     double elapsedSec = std::chrono::duration<double>(tEnd - tStart).count();
-    std::printf("[Show] Rendered %d frames in %.2fs (%.1f FPS) | active_vignettes=%zu | puppets=%zu | particles=%zu\n",
+    std::printf("[Show] Rendered %d frames in %.2fs (%.1f FPS) | active_stations=%zu | tokens=%zu | puppets=%zu | particles=%zu\n",
                 frame, elapsedSec, elapsedSec > 0.0 ? frame / elapsedSec : 0.0,
-                director.activeCount(), drawList.puppets.size(), drawList.particles.size());
+                director.activeCount(), director.tokenCount(), drawList.puppets.size(), drawList.particles.size());
 
     if (!screenshotPath.empty()) {
         std::vector<uint8_t> rgba(static_cast<size_t>(renderW) * renderH * 4);
