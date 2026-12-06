@@ -1,0 +1,16 @@
+# Compiled binaries & build outputs
+lightmap_vis/lightmap_vis
+lightmap_vis/third_party/raylib/
+*.o
+*.a
+
+# Python bytecode & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local scan caches & test previews
+raw_scan/
+cache/
+*.tmp

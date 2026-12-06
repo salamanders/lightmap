@@ -1,0 +1,14 @@
+[Unit]
+Description=lightmap 1080p60 Autonomous 3D-Mapped Holiday House Projection Diorama
+After=local-fs.target systemd-udev-settle.service
+
+[Service]
+Type=simple
+User=benjamin
+WorkingDirectory=/home/benjamin/lightmap/lightmap_vis
+ExecStart=/home/benjamin/lightmap/lightmap_vis/lightmap_vis --theme christmas --wait-hardware
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
