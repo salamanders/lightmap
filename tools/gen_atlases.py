@@ -59,87 +59,110 @@ def poly(d: ImageDraw.ImageDraw, pts, fill, outline=INK, width: int = 8):
 def build_atlas_elves() -> Image.Image:
     atlas = Image.new("RGBA", (TILE * 4, TILE * 4), (0, 0, 0, 0))
 
-    # (0,0) Elf Head
+    # (0,0) Plush Storybook Elf Head (fuller rosy cheeks, cozy chin, warm shading)
     im, d = new_tile()
-    # Pointed ears
-    poly(d, [(130, 250), (62, 215), (122, 305)], (255, 208, 178, 255))
-    poly(d, [(382, 250), (450, 215), (390, 305)], (255, 208, 178, 255))
-    # Face
-    ellipse(d, 256, 275, 132, 136, (255, 218, 186, 255), width=10)
-    # Rosy cheeks
-    ellipse(d, 182, 308, 30, 20, (255, 132, 128, 190), outline=None)
-    ellipse(d, 330, 308, 30, 20, (255, 132, 128, 190), outline=None)
-    # Eyes with bright catchlights
-    for ex in (208, 304):
-        ellipse(d, ex, 260, 20, 26, (30, 26, 36, 255), outline=None)
-        ellipse(d, ex - 6, 250, 7, 8, (255, 255, 255, 255), outline=None)
-    # Cheerful smile
-    d.arc([208, 295, 304, 360], start=15, end=165, fill=INK, width=9)
-    # Curly bangs
-    ellipse(d, 215, 162, 48, 32, (166, 98, 48, 255), width=8)
-    ellipse(d, 286, 158, 52, 34, (166, 98, 48, 255), width=8)
+    # Pointed ears tucked cleanly behind cheeks
+    poly(d, [(124, 244), (48, 206), (114, 314)], (255, 202, 170, 255), width=10)
+    poly(d, [(388, 244), (464, 206), (398, 314)], (255, 202, 170, 255), width=10)
+    # Softly shaded round face
+    ellipse(d, 256, 278, 152, 148, (255, 214, 180, 255), width=11)
+    ellipse(d, 238, 250, 108, 96, (255, 228, 200, 140), outline=None)
+    # Warm rosy cheeks
+    ellipse(d, 170, 314, 36, 24, (255, 124, 122, 195), outline=None)
+    ellipse(d, 342, 314, 36, 24, (255, 124, 122, 195), outline=None)
+    # Expressive bright eyes
+    for ex in (202, 310):
+        ellipse(d, ex, 260, 22, 28, (30, 24, 34, 255), outline=None)
+        ellipse(d, ex - 6, 248, 8, 9, (255, 255, 255, 255), outline=None)
+        ellipse(d, ex + 6, 270, 4, 4, (255, 255, 255, 210), outline=None)
+    # Cute button nose & happy smile
+    ellipse(d, 256, 290, 15, 11, (246, 172, 146, 255), outline=None)
+    d.arc([204, 304, 308, 372], start=18, end=162, fill=INK, width=10)
+    # Cozy hair tufts peeking under hat
+    ellipse(d, 186, 158, 58, 36, (156, 88, 42, 255), width=9)
+    ellipse(d, 260, 148, 58, 36, (172, 98, 48, 255), width=9)
+    ellipse(d, 330, 158, 56, 36, (156, 88, 42, 255), width=9)
     atlas.paste(finish_tile(im), (0, 0))
 
-    # (1,0) Elf Torso (Emerald Tunic)
+    # (1,0) Cozy Emerald Tunic Torso (broad rounded shoulders + flared plush skirt)
     im, d = new_tile()
-    poly(d, [(172, 125), (340, 125), (396, 405), (116, 405)], (42, 178, 86, 255), width=10)
-    # Scalloped fur hem
-    for hx in range(138, 390, 48):
-        ellipse(d, hx, 406, 30, 24, (248, 246, 238, 255), width=7)
-    # Belt & golden buckle
-    round_rect(d, [142, 282, 370, 334], 12, (48, 34, 28, 255), width=8)
-    round_rect(d, [218, 272, 294, 344], 12, (255, 208, 56, 255), width=8)
-    round_rect(d, [238, 292, 274, 324], 6, (48, 34, 28, 255), width=5)
-    # Collar
-    poly(d, [(170, 120), (218, 190), (256, 140), (294, 190), (342, 120)], (232, 56, 62, 255), width=8)
-    ellipse(d, 256, 224, 14, 14, (255, 218, 72, 255), width=6)
+    # Rounded plush torso base so shoulders and hips tuck cleanly inside with ZERO gaps
+    ellipse(d, 256, 220, 146, 138, (38, 172, 82, 255), width=11)
+    poly(d, [(126, 200), (386, 200), (434, 422), (78, 422)], (38, 172, 82, 255), width=11)
+    # Soft sunlit highlight down front left
+    poly(d, [(172, 160), (242, 160), (218, 405), (124, 405)], (78, 210, 116, 110), outline=None)
+    # Fluffy white fur hem overlapping upper legs cleanly
+    for hx in range(106, 418, 52):
+        ellipse(d, hx, 424, 38, 32, (250, 248, 242, 255), width=8)
+    # Wide leather belt & shiny gold buckle
+    round_rect(d, [118, 294, 394, 352], 16, (54, 36, 28, 255), width=9)
+    round_rect(d, [212, 282, 300, 364], 14, (255, 208, 54, 255), width=9)
+    round_rect(d, [234, 304, 278, 342], 8, (54, 36, 28, 255), width=6)
+    # Scalloped crimson jester collar
+    poly(d, [(134, 122), (192, 216), (256, 158), (320, 216), (378, 122), (256, 98)], (228, 48, 56, 255), width=9)
+    ellipse(d, 256, 232, 18, 18, (255, 218, 68, 255), width=7)
     atlas.paste(finish_tile(im), (TILE * 1, 0))
 
-    # (2,0) Striped Limb Segment (vertical capsule, pivot-friendly)
+    # (2,0) Plush Striped Stocking / Leg Segment (FULL vertical fill y=18..494 so joints overlap seamlessly!)
     im, d = new_tile()
-    round_rect(d, [196, 64, 316, 448], 56, (245, 240, 232, 255), width=10)
-    for sy in range(110, 420, 66):
-        d.rectangle([204, sy, 308, sy + 30], fill=(224, 52, 58, 255))
-    round_rect(d, [196, 64, 316, 448], 56, fill=None, outline=INK, width=10)
+    round_rect(d, [132, 18, 380, 494], 116, (250, 246, 238, 255), width=12)
+    for sy in range(72, 460, 74):
+        d.rectangle([142, sy, 370, sy + 36], fill=(224, 48, 56, 255))
+    # Subtle cylindrical volume highlight on left side
+    round_rect(d, [166, 48, 224, 464], 28, (255, 255, 255, 85), outline=None)
+    # Re-stroke outer ink outline cleanly over stripes
+    round_rect(d, [132, 18, 380, 494], 116, fill=None, outline=INK, width=12)
     atlas.paste(finish_tile(im), (TILE * 2, 0))
 
-    # (3,0) Curled Elf Boot
+    # (3,0) Chunky Curled Elf Boot (generous ankle cuff overlaps leg cleanly)
     im, d = new_tile()
-    poly(d, [(150, 140), (275, 140), (285, 285), (415, 275), (448, 215), (432, 340), (145, 360)], (188, 42, 48, 255), width=10)
-    ellipse(d, 438, 225, 24, 24, (255, 214, 62, 255), width=7)
-    round_rect(d, [138, 122, 288, 174], 18, (248, 244, 236, 255), width=8)
+    poly(d, [(126, 96), (296, 96), (308, 268), (434, 256), (470, 190), (454, 356), (120, 386)], (196, 38, 46, 255), width=12)
+    ellipse(d, 456, 206, 30, 30, (255, 214, 58, 255), width=8)
+    round_rect(d, [106, 76, 316, 152], 32, (250, 246, 240, 255), width=10)
     atlas.paste(finish_tile(im), (TILE * 3, 0))
 
-    # (0,1) Elf Pointy Hat
+    # (0,1) Plush Elf Pointy Hat (broad fur brim hugs head cleanly)
     im, d = new_tile()
-    poly(d, [(86, 360), (426, 360), (355, 180), (455, 118), (242, 95), (148, 210)], (226, 48, 54, 255), width=10)
-    round_rect(d, [68, 326, 444, 398], 32, (250, 246, 238, 255), width=9)
-    ellipse(d, 448, 124, 32, 32, (255, 216, 66, 255), width=8)
+    poly(d, [(66, 376), (446, 376), (362, 168), (466, 108), (236, 72), (132, 198)], (228, 44, 52, 255), width=11)
+    poly(d, [(232, 98), (280, 122), (190, 354), (120, 354)], (250, 102, 98, 120), outline=None)
+    round_rect(d, [46, 336, 466, 424], 42, (252, 248, 242, 255), width=10)
+    ellipse(d, 456, 118, 38, 38, (255, 218, 62, 255), width=9)
     atlas.paste(finish_tile(im), (0, TILE * 1))
 
-    # (1,1) Elf Crimson Tunic Variant
+    # (1,1) Cozy Crimson Tunic Variant (matching plush shoulders & skirt)
     im, d = new_tile()
-    poly(d, [(172, 125), (340, 125), (396, 405), (116, 405)], (218, 52, 58, 255), width=10)
-    for hx in range(138, 390, 48):
-        ellipse(d, hx, 406, 30, 24, (248, 246, 238, 255), width=7)
-    round_rect(d, [142, 282, 370, 334], 12, (48, 34, 28, 255), width=8)
-    round_rect(d, [218, 272, 294, 344], 12, (255, 208, 56, 255), width=8)
-    poly(d, [(170, 120), (218, 190), (256, 140), (294, 190), (342, 120)], (44, 178, 86, 255), width=8)
+    ellipse(d, 256, 220, 146, 138, (218, 46, 54, 255), width=11)
+    poly(d, [(126, 200), (386, 200), (434, 422), (78, 422)], (218, 46, 54, 255), width=11)
+    poly(d, [(172, 160), (242, 160), (218, 405), (124, 405)], (248, 106, 102, 110), outline=None)
+    for hx in range(106, 418, 52):
+        ellipse(d, hx, 424, 38, 32, (250, 248, 242, 255), width=8)
+    round_rect(d, [118, 294, 394, 352], 16, (54, 36, 28, 255), width=9)
+    round_rect(d, [212, 282, 300, 364], 14, (255, 208, 54, 255), width=9)
+    round_rect(d, [234, 304, 278, 342], 8, (54, 36, 28, 255), width=6)
+    poly(d, [(134, 122), (192, 216), (256, 158), (320, 216), (378, 122), (256, 98)], (42, 178, 86, 255), width=9)
+    ellipse(d, 256, 232, 18, 18, (255, 218, 68, 255), width=7)
     atlas.paste(finish_tile(im), (TILE * 1, TILE * 1))
 
-    # (2,1) Warm Mitten Hand
+    # (2,1) Warm Plush Mitten Hand
     im, d = new_tile()
-    ellipse(d, 256, 275, 92, 112, (238, 62, 58, 255), width=10)
-    ellipse(d, 165, 252, 46, 34, (238, 62, 58, 255), width=9)
-    round_rect(d, [175, 345, 338, 405], 24, (248, 244, 236, 255), width=8)
+    ellipse(d, 260, 268, 116, 132, (238, 56, 54, 255), width=11)
+    ellipse(d, 152, 242, 56, 42, (238, 56, 54, 255), width=10)
+    round_rect(d, [156, 352, 362, 434], 32, (252, 248, 242, 255), width=10)
     atlas.paste(finish_tile(im), (TILE * 2, TILE * 1))
 
-    # (3,1) Knit Scarf Tail
+    # (3,1) Plush Emerald Knit Coat Sleeve (full vertical overlap y=18..494 for arms!)
     im, d = new_tile()
-    poly(d, [(190, 60), (320, 60), (355, 430), (165, 430)], (255, 196, 52, 255), width=9)
-    for sy in (140, 240, 340):
-        d.rectangle([182, sy, 332, sy + 32], fill=(224, 52, 58, 255))
+    round_rect(d, [124, 18, 388, 494], 124, (42, 176, 86, 255), width=12)
+    round_rect(d, [158, 48, 222, 464], 30, (98, 220, 132, 110), outline=None)
+    round_rect(d, [124, 18, 388, 494], 124, fill=None, outline=INK, width=12)
     atlas.paste(finish_tile(im), (TILE * 3, TILE * 1))
+
+    # (0,2) Plush Crimson Knit Coat Sleeve (for red-tunic elf arms!)
+    im, d = new_tile()
+    round_rect(d, [124, 18, 388, 494], 124, (220, 48, 56, 255), width=12)
+    round_rect(d, [158, 48, 222, 464], 30, (252, 112, 108, 110), outline=None)
+    round_rect(d, [124, 18, 388, 494], 124, fill=None, outline=INK, width=12)
+    atlas.paste(finish_tile(im), (0, TILE * 2))
 
     return atlas
 
@@ -203,9 +226,11 @@ def build_atlas_gnomes() -> Image.Image:
     round_rect(d, [64, 388, 448, 446], 24, (226, 68, 62, 255), width=9)
     atlas.paste(finish_tile(im), (TILE * 1, TILE * 1))
 
-    # (2,1) Gnome Wool Sleeve Limb
+    # (2,1) Gnome Wool Sleeve Limb (full vertical overlap y=18..494)
     im, d = new_tile()
-    round_rect(d, [186, 68, 326, 444], 62, (44, 146, 158, 255), width=10)
+    round_rect(d, [126, 18, 386, 494], 122, (42, 144, 158, 255), width=12)
+    round_rect(d, [160, 48, 224, 464], 30, (96, 196, 208, 105), outline=None)
+    round_rect(d, [126, 18, 386, 494], 122, fill=None, outline=INK, width=12)
     atlas.paste(finish_tile(im), (TILE * 2, TILE * 1))
 
     # (3,1) Brass Grappling Hook

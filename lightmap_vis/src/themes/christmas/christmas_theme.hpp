@@ -85,10 +85,12 @@ public:
                                             elfH_ * 0.28f, elfH_ * 0.92f, sideSign_);
         }
 
-        // Verlet rope hanging straight down in gravity (+Y) from the sloped eave!
-        float gap = std::max(60.0f, upperPerch_.y - eaveAnchor_.y);
-        float ropeLen = std::clamp(gap - elfH_ * 1.35f, 36.0f, gap * 0.55f);
-        rope_.initLine(eaveAnchor_, {eaveAnchor_.x, eaveAnchor_.y + ropeLen}, 9, true, false, 1.0f);
+        // Verlet rope hanging straight down in gravity (+Y) from the sloped eave,
+        // sized so the dangling elf hangs cleanly ABOVE the catcher elf without overlap!
+        float gap = std::max(80.0f, upperPerch_.y - eaveAnchor_.y);
+        float ropeLen = std::clamp(gap - elfH_ * 2.05f, 24.0f, gap * 0.38f);
+        rope_.initLine({eaveAnchor_.x + sideSign_ * 14.0f, eaveAnchor_.y},
+                       {eaveAnchor_.x + sideSign_ * 14.0f, eaveAnchor_.y + ropeLen}, 8, true, false, 1.0f);
         rope_.gravityPx = 420.0f;
         rope_.damping = 0.975f;
     }
@@ -100,8 +102,8 @@ public:
 
     void update(float dt, float timeSec, float /*fade*/, const SceneMap&, WorldSouvenirs&) override {
         cycle_ += dt;
-        float wind = std::sin(timeSec * 1.15f) * 75.0f;
-        rope_.setEndPin(0, eaveAnchor_, true);
+        float wind = std::sin(timeSec * 1.15f) * 65.0f;
+        rope_.setEndPin(0, {eaveAnchor_.x + sideSign_ * 14.0f, eaveAnchor_.y}, true);
         rope_.step(dt, wind, 10);
     }
 
@@ -113,14 +115,14 @@ public:
         FrameDrawList::pushPolylineRibbon(dl.fgRibbons, ropePts, 3.8f, {0.96f, 0.80f, 0.44f, fade});
 
         Vec2 hangTip = rope_.nodes.back().pos;
-        Vec2 upperHip{upperPerch_.x, upperPerch_.y - elfH_ * 0.42f};
+        Vec2 upperHip{upperPerch_.x - sideSign_ * 8.0f, upperPerch_.y - elfH_ * 0.40f};
 
-        // 2. Dangling roof elf (upside-down hanging straight in gravity, boots hooked to rope!)
-        float sway = std::sin(timeSec * 1.15f) * 0.11f;
-        Vec2 dangHip{hangTip.x + std::sin(sway) * elfH_ * 0.25f, hangTip.y + elfH_ * 0.36f};
+        // 2. Dangling roof elf (upside-down hanging straight in gravity, cleanly above catcher!)
+        float sway = std::sin(timeSec * 1.15f) * 0.10f;
+        Vec2 dangHip{hangTip.x + std::sin(sway) * elfH_ * 0.22f, hangTip.y + elfH_ * 0.34f};
         Vec2 passHand{
-            std::lerp(dangHip.x, upperHip.x, 0.5f),
-            std::lerp(dangHip.y + elfH_ * 0.36f, upperHip.y - elfH_ * 0.38f, 0.5f) + std::sin(timeSec * 2.0f) * 5.0f
+            std::lerp(dangHip.x, upperHip.x, 0.48f),
+            std::lerp(dangHip.y + elfH_ * 0.42f, upperHip.y - elfH_ * 0.36f, 0.5f) + std::sin(timeSec * 2.0f) * 4.0f
         };
 
         ElfPose dangler;
